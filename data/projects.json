@@ -1,0 +1,65 @@
+{
+  "_readme": "Every video on the site is listed here. To add a project: put its files in assets/work/{full,lite,loop,poster}/<id>.mp4|.jpg (bash .claude/media.sh <id> makes them) and add a row below. The order here is the order on the site. Names were read from the file names and the text on screen: check them before publishing. Every text has a Kurdish (Sorani) twin under \"ku\"; the site shows it when Kurdish is chosen.",
+  "intro": {
+    "title": "Meet Top Media",
+    "note": "Bahroz on what we do and why it works. Spoken in Kurdish.",
+    "duration": 24.59,
+    "poster": "assets/intro/intro.jpg",
+    "loop": "assets/intro/intro-loop.mp4",
+    "src": {
+      "hd": "assets/intro/intro-1080.mp4",
+      "full": "assets/intro/intro-720.mp4",
+      "lite": "assets/intro/intro-540.mp4"
+    },
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Stop the scroll",
+        "ku": { "label": "ڕاگرتنی سکڕۆڵ" }
+      },
+      {
+        "t": 2,
+        "label": "Straight to camera",
+        "ku": { "label": "ڕاستەوخۆ بۆ کامێرا" }
+      },
+      {
+        "t": 6,
+        "label": "Shooting and editing",
+        "ku": { "label": "وێنەگرتن و مۆنتاژ" }
+      },
+      {
+        "t": 9,
+        "label": "Talking-heads and personal brands",
+        "ku": { "label": "ڤیدیۆی قسەکردن و براندی کەسی" }
+      },
+      {
+        "t": 15,
+        "label": "Top Media builds trust",
+        "ku": { "label": "تۆپ میدیا متمانە دروست دەکات" }
+      },
+      {
+        "t": 20.6,
+        "label": "Content strategy",
+        "ku": { "label": "ستراتیژی ناوەڕۆک" }
+      }
+    ],
+    "ku": {
+      "title": "ئاشنا ببە بە تۆپ میدیا",
+      "note": "بەهرۆز باسی ئەوە دەکات کە چی دەکەین و بۆچی کاریگەرە."
+    }
+  },
+  "projects": [
+    {"id": "soran-desk", "title": "Dr. Soran", "kind": "Doctor talking-head", "client": "ICURE", "duration": 70.07, "ku": {"title": "د. سۆران", "kind": "پزیشک لەبەردەم کامێرا"}},
+    {"id": "shkar", "title": "Dr. Shkar", "kind": "Clinic film", "client": "", "duration": 43.07, "ku": {"title": "د. شکار", "kind": "فیلمی کلینیک"}},
+    {"id": "azad", "title": "Azad Hamza", "kind": "Personal brand", "client": "Elite Nutrition", "duration": 27.8, "ku": {"title": "ئازاد حەمزە", "kind": "براندی کەسی"}},
+    {"id": "zanyar", "title": "Kak Zanyar", "kind": "Personal brand", "client": "", "duration": 29.52, "ku": {"title": "کاک زانیار", "kind": "براندی کەسی"}},
+    {"id": "karzan", "title": "Captain Karzan Omer", "kind": "Coach talking-head", "client": "", "duration": 18.96, "ku": {"title": "کاپتن کارزان عومەر", "kind": "ڕاهێنەر لەبەردەم کامێرا"}},
+    {"id": "abdulla", "title": "Dr. Abdulla", "kind": "Doctor talking-head", "client": "", "duration": 28.82, "ku": {"title": "د. عەبدوڵڵا", "kind": "پزیشک لەبەردەم کامێرا"}},
+    {"id": "bahoz", "title": "Dr. Bahoz", "kind": "Clinic film", "client": "", "duration": 24.2, "ku": {"title": "د. باهۆز", "kind": "فیلمی کلینیک"}},
+    {"id": "brabus", "title": "Brabus", "kind": "Showroom and automotive", "client": "", "duration": 90, "ku": {"title": "Brabus", "kind": "پێشانگا و ئۆتۆمبێل"}},
+    {"id": "physics", "title": "On camera", "kind": "Talking-head", "client": "", "duration": 39.56, "ku": {"title": "لەبەردەم کامێرا", "kind": "قسەکردن لەبەردەم کامێرا"}},
+    {"id": "soran-teal", "title": "Dr. Soran", "kind": "Hollywood smile", "client": "ICURE", "duration": 38.48, "ku": {"title": "د. سۆران", "kind": "زەردەخەنەی هۆلیوود"}},
+    {"id": "nabard", "title": "Dr. Nabard", "kind": "Before and after", "client": "", "duration": 49.54, "ku": {"title": "د. نەبەرد", "kind": "پێش و دوای چارەسەر"}},
+    {"id": "feedback", "title": "Patient story", "kind": "Clinic testimonial", "client": "", "duration": 43.07, "ku": {"title": "چیرۆکی نەخۆشێک", "kind": "ئەزموونی نەخۆش"}}
+  ]
+}

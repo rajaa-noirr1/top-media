@@ -4,14 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>TOP MEDIA — We Take Brands to Top</title>
-  <meta name="description" content="Top Media is a cinematic video production studio in Erbil, Kurdistan. Talking-head videos, personal branding, doctor & clinic films, showroom production and speed-ramp edits." />
-  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="description" content="Top Media is a video production studio in Erbil, Kurdistan. Talking-head videos, personal branding, doctor and clinic films, showroom production and speed-ramp edits." />
+  <meta name="theme-color" content="#0a0a0c" id="themeColor" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Top Media" />
   <meta property="og:title" content="TOP MEDIA — We Take Brands to Top" />
-  <meta property="og:description" content="Cinematic video production studio in Erbil. Talking-head, personal branding, clinics, showrooms, speed-ramp edits." />
-  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" rx="28" fill="%230a0a0c"/><g transform="translate(0,22)"><path d="M0 0H74L51.742 33H0V0Z" fill="%23FFCF0C"/><path d="M160 0H86L108.258 33H160V0Z" fill="%23FFCF0C"/><path d="M102 33H95V123H65V33H58L80 0L102 33Z" fill="%23FFCF0C"/></g></svg>' />
+  <meta property="og:description" content="Video production studio in Erbil. Talking-head videos, personal branding, clinics, showrooms and speed-ramp edits." />
+  <meta property="og:url" content="https://rajaa-noirr1.github.io/top-media/" />
+  <meta property="og:image" content="https://rajaa-noirr1.github.io/top-media/assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><rect width="160" height="160" fill="%230a0a0c"/><g transform="translate(0,22)"><path d="M0 0H74L51.742 33H0V0Z" fill="%23FFCF0C"/><path d="M160 0H86L108.258 33H160V0Z" fill="%23FFCF0C"/><path d="M102 33H95V123H65V33H58L80 0L102 33Z" fill="%23FFCF0C"/></g></svg>' />
+  <script>
+    // English is in the page; Kurdish (Sorani) comes from data/ku.json. ?lang=ku in the link, or the visitor's last choice, picks it.
+    (function () {
+      var d = document.documentElement, l = null;
+      d.classList.add('js');
+      try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('tm-lang'); } catch (e) {}
+      if (!l && /(^|,)(ckb|ku)\b/i.test((navigator.languages || [navigator.language || '']).join(','))) l = 'ku';
+      if (l !== 'ku') return;
+      d.lang = 'ckb'; d.dir = 'rtl'; d.classList.add('lang-wait');
+      [['data/ku.json?v=1', 'fetch'], ['assets/fonts/BahijKoufiya-700.woff2', 'font'], ['assets/fonts/BahijKoufiya-400.woff2', 'font']].forEach(function (f) {
+        var k = document.createElement('link'); k.rel = 'preload'; k.href = f[0]; k.as = f[1]; k.crossOrigin = 'anonymous'; document.head.appendChild(k);
+      });
+    })();
+  </script>
   <link rel="preload" href="assets/fonts/ClashDisplay-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/Satoshi-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=9" />
+  <link rel="preload" href="data/projects.json?v=22" as="fetch" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=23" />
 </head>
 <body>
 
@@ -32,9 +54,17 @@
       <symbol id="ic-instagram" viewBox="0 0 24 24">
         <path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/>
       </symbol>
-      <symbol id="ic-play" viewBox="0 0 24 24">
-        <path fill="currentColor" d="M8 5.14v13.72c0 .8.87 1.3 1.56.9l11.03-6.86a1.05 1.05 0 0 0 0-1.8L9.56 4.24A1.05 1.05 0 0 0 8 5.14Z"/>
-      </symbol>
+      <symbol id="ui-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.5 20.5 12 6 20.5z"/></symbol>
+      <symbol id="ui-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+      <symbol id="ui-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4.5L13 4v16l-6.5-5H2z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M16.3 8.6a4.8 4.8 0 0 1 0 6.8M19 5.9a8.6 8.6 0 0 1 0 12.2"/></symbol>
+      <symbol id="ui-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4.5L13 4v16l-6.5-5H2z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m16.2 9 6 6m0-6-6 6"/></symbol>
+      <symbol id="ui-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="ui-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m15 4-8 8 8 8"/></symbol>
+      <symbol id="ui-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="m9 4 8 8-8 8"/></symbol>
+      <symbol id="ui-out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M6.5 17.5 17.5 6.5M8 6.5h9.5V16"/></symbol>
+      <symbol id="ui-full" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M4 9.5V4h5.5M14.5 4H20v5.5M20 14.5V20h-5.5M9.5 20H4v-5.5"/></symbol>
+      <symbol id="ui-shrink" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M9.5 3.5v6h-6M20.5 9.5h-6v-6M14.5 20.5v-6h6M3.5 14.5h6v6"/></symbol>
+      <symbol id="ui-again" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 3.5V8.5h5"/></symbol>
     </defs>
   </svg>
 
@@ -43,7 +73,7 @@
     <div class="preloader__half preloader__half--top"></div>
     <div class="preloader__half preloader__half--bot"></div>
     <span class="preloader__seam"></span>
-    <div class="preloader__stage">
+    <div class="preloader__stage" lang="en" dir="ltr">
       <div class="preloader__frame">
         <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
         <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
@@ -64,7 +94,7 @@
   </div>
 
   <!-- ===== CUSTOM CURSOR (desktop only) ===== -->
-  <div class="cursor" id="cursor" aria-hidden="true">
+  <div class="cursor" id="cursor" aria-hidden="true" lang="en">
     <div class="cursor__ring" id="cursorRing"><span class="cursor__label" id="cursorLabel"></span></div>
     <div class="cursor__dot" id="cursorDot"></div>
   </div>
@@ -72,19 +102,22 @@
   <!-- ===== NAV ===== -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="nav__logo" href="#top" data-scroll data-hover aria-label="Top Media — home">
+      <a class="nav__logo" href="#top" data-scroll aria-label="Top Media, back to the top" data-i18n-label="a11y.home">
         <svg class="nav__mark" viewBox="0 0 160 123"><use href="#logo-mark"/></svg>
-        <span class="nav__word">TOP&nbsp;MEDIA</span>
+        <span class="nav__word" lang="en">TOP&nbsp;MEDIA</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="#services" data-scroll data-hover>Services</a>
-        <a href="#work" data-scroll data-hover>Work</a>
-        <a href="#about" data-scroll data-hover>Studio</a>
+        <a href="#meet" data-scroll data-i18n="nav.meet">Meet us</a>
+        <a href="#services" data-scroll data-i18n="nav.services">Services</a>
+        <a href="#work" data-scroll data-i18n="nav.work">Work</a>
+        <a href="#about" data-scroll data-i18n="nav.studio">Studio</a>
       </nav>
-      <a class="nav__cta" href="#contact" data-scroll data-hover>Let’s talk</a>
+      <button class="nav__lang" id="langBtn" type="button" aria-label="کوردی — Kurdish version"><span lang="ckb">کوردی</span></button>
+      <a class="nav__cta" href="#contact" data-scroll data-i18n="nav.cta">Let’s talk</a>
       <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span>
       </button>
+      <i class="nav__progress" id="navProgress" aria-hidden="true"></i>
     </div>
   </header>
 
@@ -92,10 +125,11 @@
   <div class="menu" id="menu" aria-hidden="true">
     <div class="menu__inner">
       <nav class="menu__links" aria-label="Menu">
-        <a href="#services" data-scroll><span class="menu__num">01</span>Services</a>
-        <a href="#work" data-scroll><span class="menu__num">02</span>Work</a>
-        <a href="#about" data-scroll><span class="menu__num">03</span>Studio</a>
-        <a href="#contact" data-scroll><span class="menu__num">04</span>Contact</a>
+        <a href="#meet" data-scroll><span class="menu__num">01</span><span data-i18n="nav.meet">Meet us</span></a>
+        <a href="#services" data-scroll><span class="menu__num">02</span><span data-i18n="nav.services">Services</span></a>
+        <a href="#work" data-scroll><span class="menu__num">03</span><span data-i18n="nav.work">Work</span></a>
+        <a href="#about" data-scroll><span class="menu__num">04</span><span data-i18n="nav.studio">Studio</span></a>
+        <a href="#contact" data-scroll><span class="menu__num">05</span><span data-i18n="nav.contact">Contact</span></a>
       </nav>
       <div class="menu__foot">
         <div class="menu__contact">
@@ -103,23 +137,24 @@
           <a href="viber://chat?number=%2B9647512279867" aria-label="Viber"><svg viewBox="0 0 24 24"><use href="#ic-viber"/></svg></a>
           <a href="https://www.instagram.com/top.media.krd" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><use href="#ic-instagram"/></svg></a>
         </div>
-        <p>Erbil, Kurdistan — @top.media.krd</p>
+        <p><span data-i18n="place">Erbil, Kurdistan</span><br /><span dir="ltr">@top.media.krd</span></p>
       </div>
     </div>
   </div>
 
   <!-- ===== SECTION RAIL (desktop) ===== -->
-  <nav class="rail" id="rail" aria-label="Section navigation">
+  <nav class="rail" id="rail" aria-label="Sections">
     <div class="rail__track">
       <i class="rail__progress" id="railProgress"></i>
       <svg class="rail__thumb" id="railThumb" viewBox="0 0 44 123" aria-hidden="true"><path d="M44 33H37V123H7V33H0L22 0L44 33Z" fill="currentColor"/></svg>
     </div>
     <div class="rail__items">
-      <a href="#top" data-scroll data-hover class="rail__item is-active"><i></i><span>Top</span></a>
-      <a href="#services" data-scroll data-hover class="rail__item"><i></i><span>Services</span></a>
-      <a href="#work" data-scroll data-hover class="rail__item"><i></i><span>Work</span></a>
-      <a href="#about" data-scroll data-hover class="rail__item"><i></i><span>Studio</span></a>
-      <a href="#contact" data-scroll data-hover class="rail__item"><i></i><span>Contact</span></a>
+      <a href="#top" data-scroll class="rail__item is-active"><i></i><span data-i18n="nav.top">Top</span></a>
+      <a href="#meet" data-scroll class="rail__item"><i></i><span data-i18n="nav.meet">Meet us</span></a>
+      <a href="#services" data-scroll class="rail__item"><i></i><span data-i18n="nav.services">Services</span></a>
+      <a href="#work" data-scroll class="rail__item"><i></i><span data-i18n="nav.work">Work</span></a>
+      <a href="#about" data-scroll class="rail__item"><i></i><span data-i18n="nav.studio">Studio</span></a>
+      <a href="#contact" data-scroll class="rail__item"><i></i><span data-i18n="nav.contact">Contact</span></a>
     </div>
   </nav>
 
@@ -136,25 +171,72 @@
         <div class="hero__vignette"></div>
       </div>
       <div class="hero__content">
-        <p class="hero__eyebrow"><span class="rec-dot"></span>VIDEO PRODUCTION STUDIO — ERBIL</p>
+        <p class="hero__eyebrow"><span class="rec-dot"></span><span data-i18n="hero.eyebrow">VIDEO PRODUCTION STUDIO — ERBIL</span></p>
         <div class="hero__row"><h1 class="hero__title">
-          <span class="line"><span class="line__inner">WE TAKE</span></span>
-          <span class="line"><span class="line__inner">BRANDS</span></span>
-          <span class="line"><span class="line__inner">TO <em>TOP</em></span></span>
-        </h1><div class="hero__viz" aria-hidden="true"><canvas id="vizCanvas"></canvas></div></div>
-        <p class="hero__sub">Cinematic video for doctors, founders and brands that want to be seen — and trusted.</p>
+          <span class="line"><span class="line__inner" data-i18n="hero.l1">WE TAKE</span></span>
+          <span class="line"><span class="line__inner" data-i18n="hero.l2">BRANDS</span></span>
+          <span class="line"><span class="line__inner" data-i18n="hero.l3">TO <em>TOP</em></span></span>
+        </h1><div class="hero__viz" aria-hidden="true"><i class="hero__halo" id="heroHalo"></i><canvas id="vizCanvas"></canvas><i class="hero__floor"></i></div></div>
+        <p class="hero__sub" data-i18n="hero.sub">Cinematic video for doctors, founders and brands that want to be seen — and trusted.</p>
         <div class="hero__actions">
-          <a class="btn btn--gold" href="#contact" data-scroll data-hover>Start a project</a>
-          <a class="btn btn--ghost" href="#work" data-scroll data-hover>See the work</a>
+          <a class="btn btn--gold" href="#contact" data-scroll data-i18n="hero.start">Start a project</a>
+          <a class="btn btn--ghost" href="#meet" id="watchIntro"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-play"/></svg><span data-i18n="hero.watch">Watch intro</span></a>
         </div>
       </div>
-      <div class="hero__scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+      <div class="hero__scroll" aria-hidden="true"><span data-i18n="hero.scroll">SCROLL</span><i></i></div>
+    </section>
+
+    <!-- ===== MEET: Bahroz introduces the studio ===== -->
+    <section class="meet" id="meet" aria-labelledby="meetTitle">
+      <div class="meet__inner">
+        <div class="meet__head">
+          <p class="eyebrow"><i>01</i><span data-i18n="nav.meet">Meet us</span></p>
+          <h2 class="meet__title" id="meetTitle" data-title><span class="ln"><span data-i18n="meet.t1">Meet</span></span><span class="ln"><span data-i18n="meet.t2"><em>Top Media</em></span></span></h2>
+          <p class="meet__lead" data-i18n="meet.lead">Bahroz on what we do and why it works. 24&nbsp;seconds, in Kurdish. Turn the sound&nbsp;on.</p>
+        </div>
+
+        <div class="screen" id="screen">
+          <div class="screen__glow" id="screenGlow" aria-hidden="true"></div>
+          <div class="player" id="meetPlayer" data-cursor="play">
+            <img class="player__poster" src="assets/intro/intro.jpg" width="720" height="1280" alt="" decoding="async" />
+            <video class="player__loop" id="introLoop" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <video class="player__video" id="introVideo" playsinline preload="none" aria-label="Top Media introduces itself. Spoken in Kurdish." data-i18n-label="a11y.intro"></video>
+            <span class="spin" aria-hidden="true"></span>
+            <span class="player__paused" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ui-play"/></svg></span>
+            <div class="player__start">
+              <button class="pbtn" id="introPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-play"/></svg><span data-i18n="player.play">Play with sound</span><i id="introLen">0:24</i></button>
+            </div>
+            <div class="player__end">
+              <button class="pbtn pbtn--light" id="introAgain" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-again"/></svg><span data-i18n="player.again">Watch again</span></button>
+              <a class="pbtn" href="#contact" data-scroll><span data-i18n="player.message">Message us</span></a>
+            </div>
+            <div class="pc" id="introBar" dir="ltr">
+            <div class="pc__track"><i class="pc__buf"></i><i class="pc__fill"></i><span class="pc__ticks"></span><i class="pc__knob"></i><input class="pc__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the video" data-i18n-label="a11y.position" /></div>
+            <div class="pc__row">
+              <button class="pc__btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-play"/></svg></button>
+              <span class="pc__time"><span data-now>0:00</span><i>/</i><span data-dur>0:00</span></span>
+              <button class="pc__btn pc__btn--push" type="button" data-act="mute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-sound"/></svg></button>
+              <button class="pc__btn" type="button" data-act="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-full"/></svg></button>
+            </div>
+          </div>
+          </div>
+          <span class="screen__c screen__c--tl" aria-hidden="true"></span><span class="screen__c screen__c--tr" aria-hidden="true"></span><span class="screen__c screen__c--bl" aria-hidden="true"></span><span class="screen__c screen__c--br" aria-hidden="true"></span>
+          <span class="screen__rec" aria-hidden="true" lang="en" dir="ltr"><i class="rec-dot"></i>REC</span>
+          <span class="screen__tc" id="introTc" aria-hidden="true" lang="en" dir="ltr">00:00:00</span>
+          <div class="meter" id="meter" aria-hidden="true"></div>
+        </div>
+
+        <div class="chapters">
+          <p class="chapters__head eyebrow"><i>0:24</i><span data-i18n="meet.chapters">Chapters</span></p>
+          <ol class="chapters__list" id="chapters" aria-label="Chapters" data-i18n-label="meet.chapters"></ol>
+        </div>
+      </div>
     </section>
 
     <!-- ===== MARQUEE ===== -->
-    <div class="band" aria-hidden="true">
+    <div class="band" id="band" aria-hidden="true" dir="ltr">
       <div class="band__row band__row--a">
-        <div class="band__track" id="bandA">
+        <div class="band__track" data-dir="-1">
           <span>TALKING-HEAD</span><i>✦</i>
           <span>PERSONAL BRANDING</span><i>✦</i>
           <span>CLINIC FILMS</span><i>✦</i>
@@ -163,7 +245,7 @@
         </div>
       </div>
       <div class="band__row band__row--b">
-        <div class="band__track" id="bandB">
+        <div class="band__track" data-dir="1">
           <span>DOCTORS</span><i>✦</i><span>FOUNDERS</span><i>✦</i><span>CLINICS</span><i>✦</i>
           <span>SHOWROOMS</span><i>✦</i><span>RESTAURANTS</span><i>✦</i><span>BRANDS</span><i>✦</i>
         </div>
@@ -171,224 +253,287 @@
     </div>
 
     <!-- ===== SERVICES ===== -->
-    <section class="services section" id="services">
-      <div class="section__head">
-        <p class="sec-tag" data-reveal><span>01</span>WHAT WE MAKE</p>
-        <h2 class="sec-title" data-reveal>Five ways to be<br /><em>impossible to ignore.</em></h2>
-      </div>
+    <section class="services" id="services" aria-labelledby="servicesTitle">
+      <h2 class="title" id="servicesTitle" data-title><span class="ln"><span data-i18n="svc.t1">Five ways to be</span></span><span class="ln"><span data-i18n="svc.t2"><em>impossible to ignore.</em></span></span></h2>
       <div class="svc-list">
 
-        <article class="svc" data-reveal>
-          <span class="svc__ghost" aria-hidden="true">Talking-Head</span>
-          <button class="svc__head" aria-expanded="false" data-hover>
-            <span class="svc__num">01</span>
-            <h3 class="svc__title">Talking-Head Videos</h3>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel">
-            <div class="svc__body">
-              <div class="svc__copy">
-                <p class="svc__hook">Straight to camera. Straight to the point.</p>
-                <p>Crisp frames, clean audio and confident pacing — the fastest way to build trust with an audience that scrolls.</p>
-                <div class="svc__tags"><span>Interviews</span><span>Reels</span><span>Founder updates</span></div>
-              </div>
-              <svg class="svc__viz" viewBox="0 0 140 96" aria-hidden="true">
-                <path d="M30 10 H12 V28 M110 10 H128 V28 M128 68 V86 H110 M30 86 H12 V68" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                <circle cx="70" cy="38" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                <path d="M48 74 C 52 60 60 55 70 55 C 80 55 88 60 92 74" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                <circle cx="112" cy="24" r="4" fill="currentColor"/>
+        <article class="svc">
+          <span class="svc__ghost" aria-hidden="true" data-i18n="svc1.ghost">Talking-Head&nbsp;&nbsp;Talking-Head&nbsp;&nbsp;Talking-Head</span>
+          <h3 class="svc__h"><button class="svc__head" type="button" aria-expanded="false" aria-controls="svc1">
+            <span class="svc__num">01</span><span class="svc__title" data-i18n="svc1.name">Talking-Head Videos</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc1"><div class="svc__clip"><div class="svc__body">
+            <div class="svc__copy">
+              <p class="svc__hook" data-i18n="svc1.hook">Straight to camera. Straight to the point.</p>
+              <p data-i18n="svc1.body">Crisp frames, clean audio and confident pacing — the fastest way to build trust with an audience that scrolls.</p>
+              <ul class="svc__tags" data-i18n="svc1.tags"><li>Interviews</li><li>Reels</li><li>Founder updates</li></ul>
+            </div>
+            <div class="viz viz--talk" aria-hidden="true">
+              <svg viewBox="0 0 440 300">
+                <path class="vt-corners" d="M44 62V14h48M348 14h48v48M396 238v48h-48M92 286H44v-48"/>
+                <circle cx="220" cy="128" r="42"/>
+                <path d="M128 286c8-62 46-98 92-98s84 36 92 98"/>
+                <g class="vt-lock"><path d="M166 88V74h14M260 74h14v14M274 168v14h-14M180 182h-14v-14"/><path d="M220 62v12M220 182v12M154 128h12M274 128h12"/></g>
+                <circle class="vt-dot" cx="72" cy="40" r="6"/>
+                <text class="viz__txt" x="86" y="45">REC</text>
+                <text class="viz__txt vt-tc" x="368" y="45" text-anchor="end">00:00:00</text>
+                <g class="vt-levels"><rect x="372" y="96" width="7" height="128"/><rect x="384" y="96" width="7" height="128"/><path class="vt-gaps" d="M368 114h28M368 132h28M368 150h28M368 168h28M368 186h28M368 204h28"/></g>
               </svg>
             </div>
-          </div>
+          </div></div></div>
         </article>
 
-        <article class="svc" data-reveal>
-          <span class="svc__ghost" aria-hidden="true">Personal Branding</span>
-          <button class="svc__head" aria-expanded="false" data-hover>
-            <span class="svc__num">02</span>
-            <h3 class="svc__title">Personal Branding</h3>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel">
-            <div class="svc__body">
-              <div class="svc__copy">
-                <p class="svc__hook">Become the face they remember.</p>
-                <p>A repeatable content system for founders and professionals — consistent, cinematic and unmistakably you.</p>
-                <div class="svc__tags"><span>Content systems</span><span>Shorts</span><span>Positioning</span></div>
-              </div>
-              <svg class="svc__viz" viewBox="0 0 140 96" aria-hidden="true">
-                <rect x="46" y="22" width="48" height="60" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                <circle cx="70" cy="44" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                <path d="M56 72 C 59 62 64 59 70 59 C 76 59 81 62 84 72" fill="none" stroke="currentColor" stroke-width="2.5"/>
-                <path d="M36 30 L24 20 M104 30 L116 20 M32 52 H16 M108 52 H124" stroke="currentColor" stroke-width="2.5"/>
-                <path d="M116 64 l3.5 7 7.5 1 -5.5 5.5 1.5 7.5 -7 -4 -7 4 1.5 -7.5 -5.5 -5.5 7.5 -1 z" fill="currentColor"/>
+        <article class="svc">
+          <span class="svc__ghost" aria-hidden="true" data-i18n="svc2.ghost">Personal Branding&nbsp;&nbsp;Personal Branding&nbsp;&nbsp;Personal Branding</span>
+          <h3 class="svc__h"><button class="svc__head" type="button" aria-expanded="false" aria-controls="svc2">
+            <span class="svc__num">02</span><span class="svc__title" data-i18n="svc2.name">Personal Branding</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc2"><div class="svc__clip"><div class="svc__body">
+            <div class="svc__copy">
+              <p class="svc__hook" data-i18n="svc2.hook">Become the face they remember.</p>
+              <p data-i18n="svc2.body">A repeatable content system for founders and professionals — consistent, cinematic and unmistakably you.</p>
+              <ul class="svc__tags" data-i18n="svc2.tags"><li>Content systems</li><li>Shorts</li><li>Positioning</li></ul>
+            </div>
+            <div class="viz viz--brand" aria-hidden="true">
+              <svg viewBox="0 0 440 300">
+                <path class="vb-ray" pathLength="1" d="M66 96 22 62"/><path class="vb-ray" pathLength="1" d="M56 150H6"/><path class="vb-ray" pathLength="1" d="m66 204-44 34"/>
+                <path class="vb-ray" pathLength="1" d="m374 96 44-34"/><path class="vb-ray" pathLength="1" d="M384 150h50"/><path class="vb-ray" pathLength="1" d="m374 204 44 34"/>
+                <g class="vb-side vb-side--l"><rect x="96" y="80" width="82" height="146"/><circle cx="137" cy="130" r="15"/><path d="M115 194c3-21 11-31 22-31s19 10 22 31"/></g>
+                <g class="vb-side vb-side--r"><rect x="262" y="80" width="82" height="146"/><circle cx="303" cy="130" r="15"/><path d="M281 194c3-21 11-31 22-31s19 10 22 31"/></g>
+                <g class="vb-main"><rect x="166" y="44" width="108" height="192"/><circle cx="220" cy="112" r="26"/><path d="M180 202c5-34 20-52 40-52s35 18 40 52"/><path class="vb-name" d="M194 220h52"/></g>
+                <g transform="translate(-26 -196)"><path class="vb-star" d="m304 214 10.5 21 22.5 3-16.5 16.5 4.5 22.5-21-12-21 12 4.5-22.5L271 238l22.5-3z"/></g>
               </svg>
             </div>
-          </div>
+          </div></div></div>
         </article>
 
-        <article class="svc" data-reveal>
-          <span class="svc__ghost" aria-hidden="true">Doctor &amp; Clinic</span>
-          <button class="svc__head" aria-expanded="false" data-hover>
-            <span class="svc__num">03</span>
-            <h3 class="svc__title">Doctor &amp; Clinic Videos</h3>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel">
-            <div class="svc__body">
-              <div class="svc__copy">
-                <p class="svc__hook">Authority your patients can feel.</p>
-                <p>Clean, credible films for doctors and clinics that turn expertise into trust — and viewers into bookings.</p>
-                <div class="svc__tags"><span>Clinic tours</span><span>Patient education</span><span>Promos</span></div>
-              </div>
-              <svg class="svc__viz" viewBox="0 0 140 96" aria-hidden="true">
-                <path d="M8 48h30l10-24 14 48 12-36 8 12h50" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path d="M118 12v22M107 23h22" stroke="currentColor" stroke-width="2.5"/>
+        <article class="svc">
+          <span class="svc__ghost" aria-hidden="true" data-i18n="svc3.ghost">Doctor &amp; Clinic&nbsp;&nbsp;Doctor &amp; Clinic&nbsp;&nbsp;Doctor &amp; Clinic</span>
+          <h3 class="svc__h"><button class="svc__head" type="button" aria-expanded="false" aria-controls="svc3">
+            <span class="svc__num">03</span><span class="svc__title" data-i18n="svc3.name">Doctor &amp; Clinic Videos</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc3"><div class="svc__clip"><div class="svc__body">
+            <div class="svc__copy">
+              <p class="svc__hook" data-i18n="svc3.hook">Authority your patients can feel.</p>
+              <p data-i18n="svc3.body">Clean, credible films for doctors and clinics that turn expertise into trust — and viewers into bookings.</p>
+              <ul class="svc__tags" data-i18n="svc3.tags"><li>Clinic tours</li><li>Patient education</li><li>Promos</li></ul>
+            </div>
+            <div class="viz viz--doc" aria-hidden="true">
+              <svg viewBox="0 0 440 300">
+                <rect x="34" y="44" width="372" height="212"/>
+                <path class="vd-grid" d="M34 97h372M34 150h372M34 203h372M127 44v212M220 44v212M313 44v212"/>
+                <text class="viz__txt vd-bpm" x="56" y="82">72 BPM</text>
+                <path class="vd-plus" d="M366 62v40M346 82h40"/>
+                <path class="vd-base" d="M34 170h40l12-16 14 16h10l13-64 23 112 17-76 11 28h76l12-16 14 16h10l13-64 23 112 17-76 11 28h56"/>
+                <path class="vd-pulse" pathLength="1" d="M34 170h40l12-16 14 16h10l13-64 23 112 17-76 11 28h76l12-16 14 16h10l13-64 23 112 17-76 11 28h56"/>
               </svg>
             </div>
-          </div>
+          </div></div></div>
         </article>
 
-        <article class="svc" data-reveal>
-          <span class="svc__ghost" aria-hidden="true">Showroom</span>
-          <button class="svc__head" aria-expanded="false" data-hover>
-            <span class="svc__num">04</span>
-            <h3 class="svc__title">Showroom Production</h3>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel">
-            <div class="svc__body">
-              <div class="svc__copy">
-                <p class="svc__hook">Your space, at its absolute best.</p>
-                <p>Controlled light, deliberate camera movement and detail shots that make people want to walk in.</p>
-                <div class="svc__tags"><span>Automotive</span><span>Furniture</span><span>Retail</span></div>
-              </div>
-              <svg class="svc__viz" viewBox="0 0 140 96" aria-hidden="true">
-                <path d="M70 8 L38 78 M70 8 L102 78" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5" opacity=".55"/>
-                <circle cx="70" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
-                <rect x="48" y="60" width="44" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-                <line x1="30" y1="86" x2="110" y2="86" stroke="currentColor" stroke-width="2"/>
+        <article class="svc">
+          <span class="svc__ghost" aria-hidden="true" data-i18n="svc4.ghost">Showroom&nbsp;&nbsp;Showroom&nbsp;&nbsp;Showroom</span>
+          <h3 class="svc__h"><button class="svc__head" type="button" aria-expanded="false" aria-controls="svc4">
+            <span class="svc__num">04</span><span class="svc__title" data-i18n="svc4.name">Showroom Production</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc4"><div class="svc__clip"><div class="svc__body">
+            <div class="svc__copy">
+              <p class="svc__hook" data-i18n="svc4.hook">Your space, at its absolute best.</p>
+              <p data-i18n="svc4.body">Controlled light, deliberate camera movement and detail shots that make people want to walk in.</p>
+              <ul class="svc__tags" data-i18n="svc4.tags"><li>Automotive</li><li>Furniture</li><li>Retail</li></ul>
+            </div>
+            <div class="viz viz--show" aria-hidden="true">
+              <svg viewBox="0 0 440 300">
+                <ellipse class="vs-pool" cx="220" cy="280" rx="150" ry="12"/>
+                <path class="vs-floor" d="M36 280h368"/>
+                <g class="vs-key">
+                  <path d="M84 148v114m0 0-26 18m26-18 26 18m-26-18v18"/>
+                  <g transform="rotate(12 84 148)">
+                    <path d="M84 148v-8"/>
+                    <rect class="vs-fill" x="44" y="54" width="80" height="86"/>
+                    <rect class="vs-glow" x="56" y="66" width="56" height="62"/>
+                    <path class="vs-thin" d="M44 54l12 12M124 54l-12 12M44 140l12-12M124 140l-12-12"/>
+                  </g>
+                </g>
+                <g class="vs-spot">
+                  <path d="M356 148v114m0 0-26 18m26-18 26 18m-26-18v18"/>
+                  <g transform="rotate(-12 356 148)">
+                    <path d="M356 148v-16"/>
+                    <path class="vs-fill" d="M324 72l-18-12v80l18-12zM388 72l18-12v80l-18-12z"/>
+                    <rect class="vs-fill" x="324" y="68" width="64" height="64"/>
+                    <circle class="vs-glow vs-glow--b" cx="356" cy="100" r="22"/>
+                    <circle class="vs-thin" cx="356" cy="100" r="22"/>
+                    <circle class="vs-thin" cx="356" cy="100" r="14"/>
+                    <circle class="vs-thin" cx="356" cy="100" r="6"/>
+                  </g>
+                </g>
+                <rect class="vs-fill" x="112" y="240" width="216" height="8"/>
+                <path d="M140 248l-12 32m12-32 12 32M300 248l-12 32m12-32 12 32"/>
+                <g class="vs-rig">
+                  <rect class="vs-fill" x="196" y="228" width="48" height="12"/>
+                  <path class="vs-fill" d="M206 228l6-12h16l6 12z"/>
+                  <path d="M200 146v-11m40 11v-11M188 135h64"/>
+                  <rect class="vs-fill" x="174" y="146" width="92" height="70"/>
+                  <circle class="vs-fill" cx="220" cy="181" r="27"/>
+                  <circle class="vs-focus" cx="220" cy="181" r="19"/>
+                  <circle class="vs-glass" cx="220" cy="181" r="10"/>
+                  <circle class="vs-shine" cx="216" cy="177" r="3"/>
+                  <circle class="vs-rec" cx="253" cy="159" r="4.5"/>
+                </g>
               </svg>
             </div>
-          </div>
+          </div></div></div>
         </article>
 
-        <article class="svc" data-reveal>
-          <span class="svc__ghost" aria-hidden="true">Speed-Ramp</span>
-          <button class="svc__head" aria-expanded="false" data-hover>
-            <span class="svc__num">05</span>
-            <h3 class="svc__title">Speed-Ramp Edits</h3>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel">
-            <div class="svc__body">
-              <div class="svc__copy">
-                <p class="svc__hook">Motion that stops the thumb.</p>
-                <p>High-energy ramps, whips and precision cuts — timed to the beat and graded to feel expensive.</p>
-                <div class="svc__tags"><span>Reels</span><span>Event recaps</span><span>Launch films</span></div>
-              </div>
-              <svg class="svc__viz" viewBox="0 0 140 96" aria-hidden="true">
-                <line x1="10" y1="70" x2="130" y2="70" stroke="currentColor" stroke-width="2" opacity=".4"/>
-                <path d="M10 70 C 40 70, 55 16, 76 16 C 96 16, 104 70, 130 70" fill="none" stroke="currentColor" stroke-width="2"/>
-                <circle cx="76" cy="16" r="4" fill="currentColor"/>
-                <circle cx="34" cy="58" r="4" fill="currentColor"/>
-                <circle cx="112" cy="58" r="4" fill="currentColor"/>
-                <text x="66" y="42" fill="currentColor" font-size="11" font-family="monospace">4×</text>
+        <article class="svc">
+          <span class="svc__ghost" aria-hidden="true" data-i18n="svc5.ghost">Speed-Ramp&nbsp;&nbsp;Speed-Ramp&nbsp;&nbsp;Speed-Ramp</span>
+          <h3 class="svc__h"><button class="svc__head" type="button" aria-expanded="false" aria-controls="svc5">
+            <span class="svc__num">05</span><span class="svc__title" data-i18n="svc5.name">Speed-Ramp Edits</span><span class="svc__icon" aria-hidden="true"></span>
+          </button></h3>
+          <div class="svc__panel" id="svc5"><div class="svc__clip"><div class="svc__body">
+            <div class="svc__copy">
+              <p class="svc__hook" data-i18n="svc5.hook">Motion that stops the thumb.</p>
+              <p data-i18n="svc5.body">High-energy ramps, whips and precision cuts — timed to the beat and graded to feel expensive.</p>
+              <ul class="svc__tags" data-i18n="svc5.tags"><li>Reels</li><li>Event recaps</li><li>Launch films</li></ul>
+            </div>
+            <div class="viz viz--ramp" aria-hidden="true">
+              <svg viewBox="0 0 440 300">
+                <path class="vr-grid" d="M40 62h360M40 150h360"/>
+                <path class="vr-base" d="M40 252h360"/>
+                <text class="viz__txt vr-ax" x="40" y="48">4×</text>
+                <text class="viz__txt vr-ax" x="400" y="280" text-anchor="end">1×</text>
+                <path class="vr-curve" d="M40 238C130 238 160 62 220 62S310 238 400 238"/>
+                <g class="vr-keys"><circle cx="141.25" cy="150" r="6"/><circle cx="220" cy="62" r="6"/><circle cx="298.75" cy="150" r="6"/></g>
+                <g class="vr-head"><path d="M0 40v212"/><circle class="vr-dot" cx="0" cy="238" r="9"/></g>
+                <text class="vr-x" x="220" y="214" text-anchor="middle">1.0×</text>
               </svg>
             </div>
-          </div>
+          </div></div></div>
         </article>
 
       </div>
     </section>
 
-    <!-- ===== WORK ===== -->
-    <section class="work section" id="work">
-      <div class="section__head">
-        <p class="sec-tag" data-reveal><span>02</span>SELECTED WORK</p>
-        <h2 class="sec-title" data-reveal>Made to <em>stop the scroll.</em></h2>
+    <!-- ===== WORK: the wheel ===== -->
+    <section class="work" id="work" aria-labelledby="workTitle">
+      <h2 class="title title--center" id="workTitle" data-title><span class="ln"><span data-i18n="work.t1">Made to</span></span><span class="ln"><span data-i18n="work.t2"><em>stop the scroll.</em></span></span></h2>
+      <p class="work__hint"><span class="only-touch" data-i18n="work.touch">Swipe through. Tap one to watch it in full.</span><span class="only-mouse" data-i18n="work.mouse">Drag to look around. Click one to watch it in full.</span></p>
+      <div class="wheel" id="wheel" data-cursor="drag" dir="ltr">
+        <div class="wheel__cards" id="wheelCards"></div>
       </div>
-      <div class="carousel" id="carousel" data-cursor="drag">
-        <div class="carousel__track" id="carouselTrack">
-          <!-- cards duplicated by JS for the infinite loop -->
-          <article class="card"><div class="card__thumb"><video src="assets/work/web/brabus.mp4" poster="assets/work/web/brabus.jpg" muted loop playsinline preload="none"></video></div></article>
-          <article class="card"><div class="card__thumb"><video src="assets/work/web/azad.mp4" poster="assets/work/web/azad.jpg" muted loop playsinline preload="none"></video></div></article>
-          <article class="card"><div class="card__thumb"><video src="assets/work/web/karzan.mp4" poster="assets/work/web/karzan.jpg" muted loop playsinline preload="none"></video></div></article>
-          <article class="card"><div class="card__thumb"><video src="assets/work/web/bahoz.mp4" poster="assets/work/web/bahoz.jpg" muted loop playsinline preload="none"></video></div></article>
-          <article class="card"><div class="card__thumb"><video src="assets/work/web/nabard.mp4" poster="assets/work/web/nabard.jpg" muted loop playsinline preload="none"></video></div></article>
-          <article class="card"><div class="card__thumb"><video src="assets/work/web/last.mp4" poster="assets/work/web/last.jpg" muted loop playsinline preload="none"></video></div></article>
-        
-        </div>
-        <p class="carousel__hint" aria-hidden="true">● DRAG</p>
-      </div>
+      <noscript><p class="work__hint">Watch our work on <a href="https://www.instagram.com/top.media.krd">Instagram</a>.</p></noscript>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="about section" id="about">
-      <div class="about__bg" aria-hidden="true">
-        <svg class="about__watermark" viewBox="0 0 160 123"><path d="M0 0H74L51.742 33H0V0Z"/><path d="M160 0H86L108.258 33H160V0Z"/><path d="M102 33H95V123H65V33H58L80 0L102 33Z"/></svg>
-        <svg class="about__dash" viewBox="0 0 1200 500" preserveAspectRatio="none"><path d="M0 470 C 320 430, 640 340, 1200 260"/><path d="M0 300 C 360 260, 700 165, 1200 70"/><path d="M0 150 C 300 118, 660 45, 1200 -15"/></svg>
-        <span class="about__sq" style="top:12%;left:6%;width:10px;height:10px;"></span>
-        <span class="about__sq" style="top:24%;left:46%;width:7px;height:7px;animation-delay:-2s;"></span>
-        <span class="about__sq" style="top:8%;left:78%;width:12px;height:12px;animation-delay:-4s;"></span>
-        <span class="about__sq" style="top:64%;left:12%;width:8px;height:8px;animation-delay:-1s;"></span>
-        <span class="about__sq" style="top:78%;left:38%;width:11px;height:11px;animation-delay:-5s;"></span>
-        <span class="about__sq" style="top:56%;left:64%;width:6px;height:6px;animation-delay:-3s;"></span>
-        <span class="about__sq" style="top:30%;left:90%;width:9px;height:9px;animation-delay:-6s;"></span>
-        <span class="about__sq" style="top:86%;left:82%;width:8px;height:8px;animation-delay:-2.5s;"></span>
-      </div>
-      <div class="about__inner">
-        <div class="section__head">
-          <p class="sec-tag" data-reveal><span>03</span>THE STUDIO</p>
+    <!-- ===== ABOUT: the gold interlude ===== -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="peak peak--gold" data-peak aria-hidden="true"><div class="peak__art"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="peak__fill" d="M0 100 50 0l50 100z"/></svg><svg class="peak__lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 50 0l50 100"/><path d="M0 100 50 0l50 100"/><path d="M0 100 50 0l50 100"/></svg></div></div>
+      <div class="about__body" id="aboutBody">
+        <div class="about__bg" aria-hidden="true">
+          <canvas id="arrowField"></canvas>
+          <svg class="about__watermark" id="aboutMark" viewBox="-2 -2 164 127"><path d="M0 0H74L51.742 33H0V0Z"/><path d="M160 0H86L108.258 33H160V0Z"/><path d="M102 33H95V123H65V33H58L80 0L102 33Z"/></svg>
+          <svg class="about__dash" id="aboutDash" viewBox="0 0 1200 500" preserveAspectRatio="none"><path d="M0 470 C 320 430, 640 340, 1200 260"/><path d="M0 300 C 360 260, 700 165, 1200 70"/><path d="M0 150 C 300 118, 660 45, 1200 -15"/></svg>
         </div>
-        <div class="about__grid">
-          <h2 class="about__heading" data-reveal>About us</h2>
+        <div class="about__inner">
+          <h2 class="about__heading" id="aboutTitle" data-title><span class="ln"><span data-i18n="about.t1">About</span></span><span class="ln"><span data-i18n="about.t2">us</span></span></h2>
           <p class="about__statement" id="aboutStatement">Top Media is a modern creative production agency helping brands, businesses and professionals grow through high-quality video content — built to capture attention and build trust.</p>
         </div>
       </div>
     </section>
 
-    <!-- ===== CONTACT ===== -->
-    <section class="contact section" id="contact">
-      <div class="section__head">
-        <p class="sec-tag" data-reveal><span>04</span>LET’S TALK</p>
-        <h2 class="sec-title" data-reveal>Ready to go <em>up?</em></h2>
-        <p class="contact__sub" data-reveal>No forms, no booking calendars. Message us where you already are.</p>
-      </div>
-      <div class="contact__list">
-        <a class="contact__item" href="https://wa.me/9647512279867" target="_blank" rel="noopener" data-reveal data-hover>
-          <span class="contact__icon contact__icon--wa"><svg viewBox="0 0 24 24"><use href="#ic-whatsapp"/></svg></span>
-          <span class="contact__info"><strong>WhatsApp</strong><em>+964 751 227 9867</em></span>
-          <span class="contact__go">→</span>
-        </a>
-        <a class="contact__item" href="viber://chat?number=%2B9647512279867" data-reveal data-hover>
-          <span class="contact__icon contact__icon--vb"><svg viewBox="0 0 24 24"><use href="#ic-viber"/></svg></span>
-          <span class="contact__info"><strong>Viber</strong><em>+964 751 227 9867</em></span>
-          <span class="contact__go">→</span>
-        </a>
-        <a class="contact__item" href="https://www.instagram.com/top.media.krd" target="_blank" rel="noopener" data-reveal data-hover>
-          <span class="contact__icon contact__icon--ig"><svg viewBox="0 0 24 24"><use href="#ic-instagram"/></svg></span>
-          <span class="contact__info"><strong>Instagram</strong><em>@top.media.krd</em></span>
-          <span class="contact__go">→</span>
-        </a>
+    <!-- ===== CONTACT: the finale ===== -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="peak peak--ink" data-peak aria-hidden="true"><div class="peak__art"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="peak__fill" d="M0 100 50 0l50 100z"/></svg><svg class="peak__lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 50 0l50 100"/><path d="M0 100 50 0l50 100"/><path d="M0 100 50 0l50 100"/></svg></div></div>
+      <div class="contact__body">
+        <h2 class="title title--center" id="contactTitle" data-title><span class="ln"><span data-i18n="contact.title">Ready to go <em>up?</em></span></span></h2>
+        <p class="contact__sub" data-i18n="contact.sub">No forms, no booking calendars. Message us where you already are.</p>
+        <div class="contact__list">
+          <a class="contact__item" href="https://wa.me/9647512279867" target="_blank" rel="noopener">
+            <span class="contact__icon contact__icon--wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-whatsapp"/></svg></span>
+            <span class="contact__info"><strong data-i18n="c.wa">WhatsApp</strong><span dir="ltr">+964 751 227 9867</span></span>
+            <svg class="contact__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-out"/></svg>
+          </a>
+          <a class="contact__item" href="viber://chat?number=%2B9647512279867">
+            <span class="contact__icon contact__icon--vb"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-viber"/></svg></span>
+            <span class="contact__info"><strong data-i18n="c.viber">Viber</strong><span dir="ltr">+964 751 227 9867</span></span>
+            <svg class="contact__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-out"/></svg>
+          </a>
+          <a class="contact__item" href="https://www.instagram.com/top.media.krd" target="_blank" rel="noopener">
+            <span class="contact__icon contact__icon--ig"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-instagram"/></svg></span>
+            <span class="contact__info"><strong data-i18n="c.ig">Instagram</strong><span dir="ltr">@top.media.krd</span></span>
+            <svg class="contact__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-out"/></svg>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <div class="footer__top">
-      <svg class="footer__mark" viewBox="0 0 160 123" aria-hidden="true"><use href="#logo-mark"/></svg>
-      <p class="footer__tag">We take brands to top.</p>
-    </div>
+    <p class="footer__tag" data-i18n="footer.tag">We take brands to top.</p>
+    <div class="word" id="word" aria-hidden="true" lang="en" dir="ltr"><span class="word__base">TOP MEDIA</span><span class="word__fill">TOP MEDIA</span></div>
     <div class="footer__bottom">
-      <span>© 2026 TOP MEDIA</span>
-      <span>Erbil, Kurdistan</span>
-      <a href="https://www.instagram.com/top.media.krd" target="_blank" rel="noopener" data-hover>@top.media.krd</a>
+      <span data-i18n="footer.copy">© 2026 Top Media</span>
+      <span data-i18n="place">Erbil, Kurdistan</span>
+      <a href="https://www.instagram.com/top.media.krd" target="_blank" rel="noopener" dir="ltr">@top.media.krd</a>
+      <a class="footer__up" href="#top" data-scroll data-i18n="footer.up">Back to the top</a>
     </div>
   </footer>
 
+  <!-- ===== THEATRE: the project viewer ===== -->
+  <div class="theatre" id="theatre" role="dialog" aria-modal="true" aria-labelledby="thTitle" hidden>
+    <div class="theatre__back" id="thBack"><i id="thBackPic"></i></div>
+    <div class="theatre__stage">
+      <nav class="theatre__list" id="thList" aria-label="All work" data-i18n-label="a11y.allwork"></nav>
+      <div class="player theatre__frame is-live" id="thFrame" data-cursor="pause">
+        <img class="player__poster" id="thPoster" alt="" />
+        <video class="player__video" id="thVideo" playsinline preload="auto"></video>
+        <span class="spin" aria-hidden="true"></span>
+        <span class="player__paused" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ui-play"/></svg></span>
+        <div class="theatre__top" aria-hidden="true" dir="ltr"><div class="theatre__segs" id="thSegs"></div></div>
+        <div class="theatre__cap">
+          <p><strong id="thCapTitle"></strong><span id="thCapKind"></span></p>
+          <a class="theatre__ask" id="thCapCta" href="https://wa.me/9647512279867" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-whatsapp"/></svg><span data-i18n="th.ask">Ask for one</span></a>
+        </div>
+        <div class="theatre__end" id="thEnd">
+          <p class="theatre__endk" data-i18n="th.next">Up next</p>
+          <button class="theatre__endnext" id="thEndNext" type="button"><img id="thEndPic" alt="" /><span><strong id="thEndTitle"></strong><em id="thEndKind"></em></span></button>
+          <div class="theatre__endrow">
+            <button class="pbtn pbtn--light" id="thAgain" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-again"/></svg><span data-i18n="player.again">Watch again</span></button>
+            <a class="pbtn" id="thEndCta" href="https://wa.me/9647512279867" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-whatsapp"/></svg><span data-i18n="th.ask">Ask for one</span></a>
+          </div>
+        </div>
+        <div class="pc" id="thBar" dir="ltr">
+        <div class="pc__track"><i class="pc__buf"></i><i class="pc__fill"></i><span class="pc__ticks"></span><i class="pc__knob"></i><input class="pc__seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in the video" data-i18n-label="a11y.position" /></div>
+        <div class="pc__row">
+          <button class="pc__btn" type="button" data-act="toggle" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-play"/></svg></button>
+          <span class="pc__time"><span data-now>0:00</span><i>/</i><span data-dur>0:00</span></span>
+          <button class="pc__btn pc__btn--push" type="button" data-act="mute" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-sound"/></svg></button>
+          <button class="pc__btn" type="button" data-act="full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-full"/></svg></button>
+        </div>
+      </div>
+      </div>
+      <aside class="theatre__info">
+        <p class="theatre__num"><b id="thNow">01</b> / <span id="thAll">12</span></p>
+        <h3 class="theatre__title" id="thTitle">Our work</h3>
+        <p class="theatre__kind" id="thKind"></p>
+        <dl class="theatre__meta">
+          <div><dt data-i18n="th.len">Length</dt><dd id="thLen"></dd></div>
+          <div><dt data-i18n="th.client">Client</dt><dd id="thClient"></dd></div>
+          <div><dt data-i18n="th.by">Made by</dt><dd>Top Media</dd></div>
+        </dl>
+        <a class="btn btn--gold theatre__cta" id="thCta" href="https://wa.me/9647512279867" target="_blank" rel="noopener"><svg class="btn__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-whatsapp"/></svg><span data-i18n="th.cta">Ask for a video like this</span></a>
+        <button class="theatre__up" id="thUp" type="button"><img id="thUpPic" alt="" /><span><i data-i18n="th.next">Up next</i><strong id="thUpTitle"></strong><em id="thUpKind"></em></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-next"/></svg></button>
+        <div class="theatre__keys">
+          <button class="theatre__step" id="thPrev" type="button" aria-label="Previous video" data-i18n-label="a11y.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-prev"/></svg></button>
+          <button class="theatre__step" id="thNext" type="button" aria-label="Next video" data-i18n-label="a11y.next"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-next"/></svg></button>
+          <span data-i18n="th.keys">Arrow keys to browse, Esc to close</span>
+        </div>
+      </aside>
+    </div>
+    <button class="theatre__close" id="thClose" type="button" aria-label="Close" data-i18n-label="a11y.close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ui-close"/></svg></button>
+  </div>
+
   <script src="js/lenis.min.js"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=23"></script>
 </body>
 </html>
